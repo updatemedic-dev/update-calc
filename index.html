@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#040032">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Calculadora médica de bolsillo: escalas, scores y fórmulas clínicas actualizadas. Funciona sin conexión.">
+  <title>Update Calc · Calculadora médica</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <button id="btn-back" class="iconbtn hidden" aria-label="Volver">←</button>
+    <div class="brand">
+      <strong id="title">Update Calc</strong>
+      <small id="subtitle">Calculadora clínica</small>
+    </div>
+    <button id="btn-fav" class="iconbtn hidden" aria-label="Favorito">☆</button>
+    <button id="btn-info" class="iconbtn" aria-label="Acerca de">ⓘ</button>
+  </header>
+
+  <main id="main">
+    <!-- Listado -->
+    <section id="screen-list" class="screen active">
+      <div class="searchbar">
+        <input id="q" type="search" placeholder="Buscar cálculo, escala o fórmula…" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div id="cats" class="cats"></div>
+      <div id="list" class="list"></div>
+      <button id="btn-install" class="install hidden">⬇️ Instalar en el teléfono</button>
+      <p class="disclaimer">
+        Herramienta de apoyo a la decisión clínica. Los resultados no reemplazan el juicio profesional
+        ni la evaluación directa del paciente. Verificar siempre las dosis antes de administrar.
+      </p>
+    </section>
+
+    <!-- Detalle -->
+    <section id="screen-calc" class="screen">
+      <div id="calc-head" class="calc-head"></div>
+      <div id="form" class="form"></div>
+      <div id="result" class="result"></div>
+      <div class="calc-actions">
+        <button id="btn-copy" class="ghost">📋 Copiar resultado</button>
+        <button id="btn-reset" class="ghost">↺ Limpiar</button>
+      </div>
+      <div id="ref" class="ref"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./calcs.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
