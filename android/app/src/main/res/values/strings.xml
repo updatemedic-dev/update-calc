@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Update Calc</string>
+    <string name="title_activity_main">Update Calc</string>
+    <string name="package_name">com.updatecapacitacion.updatecalc</string>
+    <string name="custom_url_scheme">com.updatecapacitacion.updatecalc</string>
+</resources>

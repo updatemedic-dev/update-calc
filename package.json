@@ -1,0 +1,24 @@
+{
+  "name": "update-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Update Calc — calculadora médica (PWA + apps nativas iOS/Android vía Capacitor)",
+  "scripts": {
+    "test": "node test-calcs.js",
+    "build": "node build.js",
+    "icons": "node icons/generate-icons.js",
+    "assets": "npm run icons && npx @capacitor/assets generate --iconBackgroundColor '#040032' --iconBackgroundColorDark '#040032' --splashBackgroundColor '#f4f6fb' --splashBackgroundColorDark '#080d1a'",
+    "sync": "npm run test && npm run build && npx cap sync",
+    "ios": "npm run sync && npx cap open ios",
+    "android": "npm run sync && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.2.0",
+    "@capacitor/core": "^8.2.0",
+    "@capacitor/ios": "^8.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.2.0"
+  }
+}

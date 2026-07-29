@@ -7,27 +7,42 @@ referencias enlazadas), con las ecuaciones vigentes en 2026.
 
 ## Qué es técnicamente
 
-Una **PWA** — un solo código que se instala como app nativa en iPhone y Android y funciona
-sin conexión. Sin dependencias, sin build, sin tienda de aplicaciones.
+Un solo código fuente que se distribuye de dos maneras:
+
+- **PWA** en https://updatemedic-dev.github.io/update-calc/ — se instala desde el navegador y funciona sin conexión.
+- **Apps nativas** para App Store y Play Store, envueltas con **Capacitor 8**. Ver [APP-STORE.md](APP-STORE.md).
+
+Sin framework y sin bundler: los archivos fuente son los de producción.
 
 ```
 update-calc/
 ├── index.html            estructura
-├── styles.css            tema oscuro clínico
+├── styles.css            sistema visual (claro y oscuro automáticos)
 ├── app.js                motor único de render (formularios + resultado)
 ├── calcs.js              los 50 cálculos, como datos
-├── sw.js                 service worker (offline)
-├── manifest.webmanifest  instalación
-├── icons/                icono SVG + PNG (generate-icons.js los regenera)
+├── sw.js                 service worker (sólo en la web)
+├── privacidad.html       política de privacidad (exigida por las tiendas)
+├── manifest.webmanifest  instalación como PWA
+├── icons/                iconos PWA + generate-icons.js (genera todo, sin dependencias)
+├── assets/               iconos y splash de origen para @capacitor/assets
+├── app-store/            capturas en los tamaños exactos de Apple
+├── ios/  android/        proyectos nativos (Capacitor)
+├── build.js              copia la app a www/ para el empaquetado nativo
+├── screenshots.js        genera las capturas de tienda
 └── test-calcs.js         pruebas de las fórmulas contra valores publicados
 ```
 
 Agregar un cálculo = agregar un objeto en `calcs.js`. La interfaz no se toca.
 
-## Uso
+## Comandos
 
 ```bash
-node test-calcs.js
+npm test          # 1050 comprobaciones de las fórmulas
+npm run build     # prepara www/
+npm run sync      # pruebas + build + sincroniza iOS y Android
+npm run ios       # lo anterior + abre Xcode
+npm run android   # lo anterior + abre Android Studio
+npm run assets    # regenera todos los iconos y splash desde el generador
 ```
 
 Para verlo en el navegador (o en el teléfono, en la misma red Wi-Fi):
@@ -39,8 +54,14 @@ python3 -m http.server 4500 --directory "/Users/osvaldocampos/Desktop/ANTI PRUEB
 - **Android / Chrome:** aparece el botón "Instalar en el teléfono".
 - **iPhone / Safari:** Compartir → *Agregar a pantalla de inicio*.
 
-Para instalarla de verdad en el teléfono hace falta servirla por **HTTPS** (GitHub Pages,
-Netlify o el propio hosting de Update) — igual que se hizo con `full-code-pro`.
+## Cómo se usa
+
+- Buscador y filtro por especialidad.
+- **Favoritos:** la estrella de cada fila los fija arriba; el chip «★ Favoritos» los aísla.
+- Unidades intercambiables (mg/dL ⇄ µmol/L, mg/dL ⇄ mmol/L).
+- Los valores fuera de rango fisiológico se marcan en rojo.
+- `?c=<id>` abre un cálculo directamente (por ejemplo `?c=news2`).
+- Guarda favoritos y últimos valores sólo en el dispositivo. Nada se transmite.
 
 ## Qué incluye
 

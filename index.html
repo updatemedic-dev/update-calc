@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#040032">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080d1a" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
@@ -22,15 +23,23 @@
       <strong id="title">Update Calc</strong>
       <small id="subtitle">Calculadora clínica</small>
     </div>
-    <button id="btn-fav" class="iconbtn hidden" aria-label="Favorito">☆</button>
-    <button id="btn-info" class="iconbtn" aria-label="Acerca de">ⓘ</button>
+    <button id="btn-fav" class="iconbtn hidden" aria-label="Marcar como favorito" aria-pressed="false">☆</button>
+    <button id="btn-info" class="iconbtn" aria-label="Acerca de la app">ⓘ</button>
   </header>
 
   <main id="main">
     <!-- Listado -->
     <section id="screen-list" class="screen active">
+      <div class="pagehead">
+        <h1>Cálculos clínicos</h1>
+        <p id="count"></p>
+      </div>
       <div class="searchbar">
-        <input id="q" type="search" placeholder="Buscar cálculo, escala o fórmula…" autocomplete="off" enterkeyhint="search">
+        <div class="searchwrap">
+          <input id="q" type="search" placeholder="Buscar cálculo, escala o fórmula…"
+                 autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
+                 aria-label="Buscar cálculo">
+        </div>
       </div>
       <div id="cats" class="cats"></div>
       <div id="list" class="list"></div>
