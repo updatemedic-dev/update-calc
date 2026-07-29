@@ -46,7 +46,7 @@ function renderCats() {
 function row(c) {
   const on = st.fav.includes(c.id);
   return `<div class="item" data-id="${c.id}" role="button" tabindex="0">
-      <span class="dot" style="--dot:hsl(${hue(c.cat)} 68% 52%)"></span>
+      <span class="dot" style="--dot:hsl(${hue(c.cat)} 58% 56%)"></span>
       <span class="nm"><b>${esc(c.name)}</b><span>${esc(c.cat)}</span></span>
       <button class="starbtn" data-fav="${c.id}" aria-pressed="${on}"
         aria-label="${on ? "Quitar de favoritos" : "Marcar como favorito"}: ${esc(c.name)}">${on ? "★" : "☆"}</button>
@@ -66,7 +66,7 @@ function renderList() {
   if (st.cat === FAV_CAT) {
     html = hits.map(row).join("");
   } else {
-    if (favs.length) html += `<div class="group">★ Favoritos</div>` + favs.map(row).join("");
+    if (favs.length) html += `<div class="group"><span class="st">★</span> Favoritos</div>` + favs.map(row).join("");
     if (resto.length) html += (favs.length ? `<div class="group">Todos los cálculos</div>` : "") + resto.map(row).join("");
   }
   if (!hits.length) {

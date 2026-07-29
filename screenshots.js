@@ -57,7 +57,7 @@ if (!fs.existsSync(CHROME)) {
 fs.mkdirSync(salida, { recursive: true });
 
 fs.writeFileSync(auxiliar, `<!DOCTYPE html><meta charset="utf-8">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#080d1a}
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0c16}
 body{display:flex;justify-content:center}iframe{border:0;display:block}</style>
 <script>localStorage.setItem("updatecalc.v1", ${JSON.stringify(JSON.stringify(ESTADO))});</script>
 <script>

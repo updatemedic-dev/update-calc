@@ -7,7 +7,7 @@
     "test": "node test-calcs.js",
     "build": "node build.js",
     "icons": "node icons/generate-icons.js",
-    "assets": "npm run icons && npx @capacitor/assets generate --iconBackgroundColor '#040032' --iconBackgroundColorDark '#040032' --splashBackgroundColor '#f4f6fb' --splashBackgroundColorDark '#080d1a'",
+    "assets": "npm run icons && npx @capacitor/assets generate --ios --android --iconBackgroundColor '#040032' --iconBackgroundColorDark '#040032' --splashBackgroundColor '#f5f5f9' --splashBackgroundColorDark '#0b0c16'",
     "sync": "npm run test && npm run build && npx cap sync",
     "ios": "npm run sync && npx cap open ios",
     "android": "npm run sync && npx cap open android"

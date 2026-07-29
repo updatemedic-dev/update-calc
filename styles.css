@@ -8,29 +8,30 @@
 :root {
   color-scheme: light dark;
 
-  /* superficies */
-  --bg: #f4f6fb;
+  /* superficies — neutro con una gota de violeta, no el gris azulado de panel */
+  --bg: #f5f5f9;
   --surface: #ffffff;
-  --surface2: #edf1f8;
-  --line: #dbe2ee;
-  --line2: #c8d2e2;
+  --surface2: #eeeef5;
+  --line: #e3e3ee;
+  --line2: #c9c9dc;
 
   /* texto */
-  --txt: #101a2c;
-  --mut: #5a6b87;
+  --txt: #16172c;
+  --mut: #5f6280;
 
   /* marca y semántica (contraste AA sobre --surface) */
-  --accent: #1f5fe0;
+  --accent: #5b4de0;
   --accent-txt: #ffffff;
-  --ok: #0d7a48;
-  --warn: #9a5b00;
-  --crit: #c1213c;
-  --info: #1f5fe0;
+  --ok: #06795a;
+  --warn: #9c5600;
+  --crit: #cd1e45;
+  --info: #5b4de0;
+  --star: #d4880c;   /* dorado propio: --warn en claro es demasiado marrón para un icono */
 
   /* elevación */
-  --sh-1: 0 1px 2px rgba(16, 26, 44, .06);
-  --sh-2: 0 6px 20px rgba(16, 26, 44, .10);
-  --ring: 0 0 0 3px rgba(31, 95, 224, .35);
+  --sh-1: 0 1px 2px rgba(24, 20, 60, .06);
+  --sh-2: 0 8px 24px rgba(24, 20, 60, .12);
+  --ring: 0 0 0 3px rgba(91, 77, 224, .32);
 
   /* forma y ritmo */
   --r-s: 12px;
@@ -41,22 +42,23 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #080d1a;
-    --surface: #121a2b;
-    --surface2: #1a2439;
-    --line: #26314a;
-    --line2: #33415f;
-    --txt: #eef3ff;
-    --mut: #9aabc9;
-    --accent: #6d9bff;
-    --accent-txt: #08122a;
-    --ok: #43d391;
-    --warn: #ffc061;
-    --crit: #ff7d90;
-    --info: #6d9bff;
-    --sh-1: 0 1px 2px rgba(0, 0, 0, .4);
-    --sh-2: 0 10px 28px rgba(0, 0, 0, .5);
-    --ring: 0 0 0 3px rgba(109, 155, 255, .4);
+    --bg: #0b0c16;
+    --surface: #161829;
+    --surface2: #1f2138;
+    --line: #2b2e48;
+    --line2: #3d4165;
+    --txt: #edeef8;
+    --mut: #9a9dbe;
+    --accent: #9b8cff;
+    --accent-txt: #14103a;
+    --ok: #3fdda6;
+    --warn: #ffc266;
+    --crit: #ff7a95;
+    --info: #9b8cff;
+    --star: #ffc266;
+    --sh-1: 0 1px 2px rgba(0, 0, 0, .45);
+    --sh-2: 0 12px 30px rgba(0, 0, 0, .55);
+    --ring: 0 0 0 3px rgba(155, 140, 255, .4);
   }
 }
 
@@ -111,7 +113,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -.01em; }
 }
 .iconbtn:hover { background: var(--surface2); }
 .iconbtn:active { transform: scale(.9); background: var(--surface2); }
-.iconbtn.on { color: var(--warn); }
+.iconbtn.on { color: var(--star); }
 
 #main { max-width: 640px; margin: 0 auto; }
 .screen { display: none; }
@@ -165,6 +167,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -.01em; }
   text-transform: uppercase; letter-spacing: .06em;
   margin: 18px 2px 8px;
 }
+.group .st { color: var(--star); font-size: 13px; }
 .item {
   display: flex; align-items: center; gap: 12px;
   width: 100%; min-height: 62px; margin-bottom: 8px;
@@ -191,9 +194,12 @@ h1, h2, h3 { margin: 0; letter-spacing: -.01em; }
   width: var(--tap); height: var(--tap); border-radius: 50%;
   font-size: 18px; color: var(--line2); transition: transform .12s, color .15s;
 }
-.starbtn[aria-pressed="true"] { color: var(--warn); }
+.starbtn[aria-pressed="true"] { color: var(--star); }
 .starbtn:active { transform: scale(.8); }
-.chev { color: var(--line2); font-size: 18px; padding-right: 8px; flex-shrink: 0; }
+.chev {
+  color: color-mix(in srgb, var(--accent) 55%, transparent);
+  font-size: 18px; padding-right: 8px; flex-shrink: 0;
+}
 
 .empty { color: var(--mut); text-align: center; padding: 40px 24px; font-size: 14.5px; line-height: 1.6; }
 .empty b { display: block; color: var(--txt); font-size: 16px; margin-bottom: 6px; }

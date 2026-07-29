@@ -60,7 +60,7 @@ function encodePNG(w, h, rgba, opaco = false) {
 const lerp = (a, b, t) => a + (b - a) * t;
 const AZUL = [47, 109, 246], BLANCO = [255, 255, 255], VERDE = [31, 170, 107];
 const BG_TOP = [10, 24, 78], BG_BOT = [4, 0, 50];      // #0a184e → #040032
-const CLARO = [244, 246, 251], OSCURO = [8, 13, 26];
+const CLARO = [245, 245, 249], OSCURO = [11, 12, 22];
 
 function px(buf, w, x, y, c, a = 255) {
   x = Math.round(x); y = Math.round(y);
